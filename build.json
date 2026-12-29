@@ -1,0 +1,208 @@
+{
+ "commit": "e7b84430f7095ed75bfe981aa1646383a03311ce",
+ "pyodide": "0.27.7",
+ "packages": [
+  "numpy",
+  "scipy",
+  "h5py"
+ ],
+ "engine_files": [
+  "deeprest/feature_model/__init__.py",
+  "deeprest/feature_model/envelope.py",
+  "deeprest/feature_model/features.py",
+  "deeprest/feature_model/features_literature.py",
+  "deeprest/feature_model/features_v2.py",
+  "deeprest/feature_model/measures.py",
+  "deeprest/utils/polarity_detection.py",
+  "deeprest/utils/signal_processing.py",
+  "deeprest/utils/signal_quality.py",
+  "deeprest/utils/time_warp.py",
+  "deeprest/viewer/__init__.py",
+  "deeprest/viewer/annotate.py",
+  "deeprest/viewer/consensus.py",
+  "deeprest/viewer/display.py",
+  "deeprest/viewer/engine.py",
+  "deeprest/viewer/export.py",
+  "deeprest/viewer/h5io.py",
+  "deeprest/viewer/model.py",
+  "deeprest/viewer/pipeline.py",
+  "deeprest/viewer/portable.py",
+  "deeprest/viewer/rules.py",
+  "deeprest/__init__.py",
+  "deeprest/utils/__init__.py",
+  "bridge.py"
+ ],
+ "catalogue": {
+  "file": "assets/catalogue.json",
+  "rows": 7017,
+  "made_from": {
+   "commit": "fbeed76baab962baea67f1dcac014daff76d8e29",
+   "assets": {
+    "build_config.json": "0a9c23f0bf4d303de840e77ee5d9c95621fd71824a868fb545e46d5256e1c533",
+    "fitted_people.json": "6deea37f827d78a7b4b9d3045521e9693666541d6939bb916705d7ce42a82c46",
+    "model_60s.json": "406f91065aad46c6394f5955d879d1b44016efeab1031ede3c81d11e8aa494dd",
+    "shape.json": "5831cdabe5ac69215170d3e094dd1d55d536d05fdaee1b20380ed63073afe142"
+   },
+   "engine": "3f570e9febc7bdbf35e606e356f9488ca51c397e04c26907315a2ad55fc38561",
+   "threshold": 0.45041607633719627,
+   "date": "2026-12-29",
+   "files": {
+    "HCP": 3982,
+    "ID1000": 790,
+    "IShare": 1640,
+    "PIOP1": 198,
+    "PIOP2": 216,
+    "Pequena": 32,
+    "PredicAlert_EEG": 120,
+    "PredicAlert_IRM": 39
+   },
+   "rows": 7017,
+   "annotated": 812,
+   "with_figure": 789
+  }
+ },
+ "lab_server": "http://10.144.197.142:8485",
+ "help": {
+  "file": "help.html",
+  "from": "scripts/signal_viewer/USER_GUIDE.md",
+  "images": [
+   "guide/first_page.png",
+   "guide/recordings.png",
+   "guide/view.png"
+  ]
+ },
+ "files": {
+  ".nojekyll": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "annotate.js": {
+   "sha256": "7ef2b48adbe0b3140d459018caa1f2c2eb689428fdc668d59c2bd062aea2f463",
+   "bytes": 6379
+  },
+  "app.js": {
+   "sha256": "df609649d9fd7a99a108e15d2fd7162c0a4383961315739620c384d9281d371a",
+   "bytes": 131424
+  },
+  "assets/build_config.json": {
+   "sha256": "0a9c23f0bf4d303de840e77ee5d9c95621fd71824a868fb545e46d5256e1c533",
+   "bytes": 4669
+  },
+  "assets/catalogue.json": {
+   "sha256": "5005f1c712528f2d40960820ba55523a2d7182a05f1c7fdfd0e3e859b395e34b",
+   "bytes": 1045529
+  },
+  "assets/fitted_people.json": {
+   "sha256": "6deea37f827d78a7b4b9d3045521e9693666541d6939bb916705d7ce42a82c46",
+   "bytes": 37545
+  },
+  "assets/model_60s.json": {
+   "sha256": "406f91065aad46c6394f5955d879d1b44016efeab1031ede3c81d11e8aa494dd",
+   "bytes": 29291
+  },
+  "assets/shape.json": {
+   "sha256": "5831cdabe5ac69215170d3e094dd1d55d536d05fdaee1b20380ed63073afe142",
+   "bytes": 45488
+  },
+  "catalogue.js": {
+   "sha256": "2ecb5c046ea0e12db6fe21fe87e46826bab8950e32d1a9d960a35726ddafaa4d",
+   "bytes": 12674
+  },
+  "draw.js": {
+   "sha256": "0672d6c4af5645895eb40a052daab651fa4d459816512c9bf634b5d0937bff53",
+   "bytes": 31112
+  },
+  "engine.zip": {
+   "sha256": "ec814bf4a961f244b24c8bb54d03b040af5500d78fc7762f99ed9cdcec61cced",
+   "bytes": 105807
+  },
+  "guide/first_page.png": {
+   "sha256": "92c141c629293e8e2504f8cd562dc762bfb17d934ff2e20f61c2871862c7255f",
+   "bytes": 51954
+  },
+  "guide/recordings.png": {
+   "sha256": "d7c46b510c715d5e467d568b0759157c9ff1573dd0d5f9c0a57556a0a06b73ef",
+   "bytes": 213392
+  },
+  "guide/view.png": {
+   "sha256": "73bd60dca52411416fd47bc067d08170d7c4a3efd41c555535026d27e26f53b9",
+   "bytes": 229138
+  },
+  "help.css": {
+   "sha256": "3aa04e73c43c2ba31f47171679f12f274e6860de07d62a7736d193b562ac0f09",
+   "bytes": 1858
+  },
+  "help.html": {
+   "sha256": "9f08fd842ef7e58605c0990105542cad7946ef4986b716f762d5809ba2956850",
+   "bytes": 37673
+  },
+  "index.html": {
+   "sha256": "ff95fb95365cef1c98733bda3486fdc4b97cc04d53cadc479beab21a342ba952",
+   "bytes": 15946
+  },
+  "lab.js": {
+   "sha256": "cf3e1a8dbbfcf0dcacb56219e130bc84e717a82edcef5f41cbe527c5e46ba41b",
+   "bytes": 9219
+  },
+  "pyodide/h5py-3.12.1-cp312-cp312-pyodide_2024_0_wasm32.whl": {
+   "sha256": "a56b66beb6c8708b128299e414fc9a1d646b1a432e04822059a7c3fcfaaf9e10",
+   "bytes": 1676589
+  },
+  "pyodide/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl": {
+   "sha256": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+   "bytes": 3061133
+  },
+  "pyodide/openblas-0.3.26.zip": {
+   "sha256": "787ea9a8a5cd160204388d03324b3b7ce5c9aea14b5680cec987f837e76c5198",
+   "bytes": 6117592
+  },
+  "pyodide/pkgconfig-1.5.5-py3-none-any.whl": {
+   "sha256": "6865593962300e910d9d125972b590bf4bac693f54a7ce9c8602625ae42212f8",
+   "bytes": 6732
+  },
+  "pyodide/pyodide-lock.json": {
+   "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+   "bytes": 112205
+  },
+  "pyodide/pyodide.asm.js": {
+   "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+   "bytes": 1255688
+  },
+  "pyodide/pyodide.asm.wasm": {
+   "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+   "bytes": 10105545
+  },
+  "pyodide/pyodide.mjs": {
+   "sha256": "04c052c815abb0bf2981fa38c2dfa58e3120ee5288c956df2b2a15e301782c5f",
+   "bytes": 13931
+  },
+  "pyodide/python_stdlib.zip": {
+   "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+   "bytes": 2360737
+  },
+  "pyodide/scipy-1.14.1-cp312-cp312-pyodide_2024_0_wasm32.whl": {
+   "sha256": "997c50a61564a8ce6a56ea98a42e7f4427e5eb98475a73233e83df6a184f415c",
+   "bytes": 13477451
+  },
+  "review.js": {
+   "sha256": "64eba548dda0e41c9eea7c194f1bfa18a8e8c2d2b462f81ffdfcc70dada8872b",
+   "bytes": 7618
+  },
+  "sampen.js": {
+   "sha256": "022df10b6c0367cd77007940cd93ce7debec160bc29e96b6c9404eb39ccdead6",
+   "bytes": 1116
+  },
+  "serving.json": {
+   "sha256": "9052a583aee5b85c6c05b2c3d62aa04e2e49cb40f3fdb296dcfa1116da9bda0a",
+   "bytes": 22
+  },
+  "style.css": {
+   "sha256": "de0918d430148bde588ff9dd89884d2d8a3172acb3977a89b172764d1a001957",
+   "bytes": 13582
+  },
+  "worker.js": {
+   "sha256": "7907966e45e3bb98c088f2e3bc0c1f12bd61e587997145f0cf6223f9ae3b9654",
+   "bytes": 8222
+  }
+ }
+}

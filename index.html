@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- See topics/481_SIGNAL_VIEWER/481_SPECS_SIGNAL_VIEWER.md and
+     topics/482_SIGNAL_VIEWER_CONSENSUS/482_SPECS_SIGNAL_VIEWER_CONSENSUS.md (the consensus, the file saved);
+     topics/484_SIGNAL_VIEWER_FILES/484_SPECS_SIGNAL_VIEWER_FILES.md (the list of recordings) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' http://10.144.197.142:8485; img-src 'self' data: blob:; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Breathing signal viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Breathing signal viewer</h1>
+  <fieldset class="segmented" aria-label="Activity">
+    <legend>Activity</legend>
+    <input autocomplete="off" type="radio" name="activity" id="activity-view" value="view" checked><label for="activity-view" title="The signal with the classifier's score, the annotations and the quality index">View</label>
+    <input autocomplete="off" type="radio" name="activity" id="activity-annotate" value="annotate"><label for="activity-annotate" title="Make an annotation lane for a recording: the classifier's proposal is drawn faint, you paint over it or accept it. Only what you confirm is saved. Not blind: the classifier's score stays on the page.">Annotate</label>
+    <input autocomplete="off" type="radio" name="activity" id="activity-consensus" value="consensus"><label for="activity-consensus" title="Where an annotation lane and the classifier disagree, say which is right without being told which is which. Select it before loading the recording for a blind review.">Consensus</label>
+  </fieldset>
+  <div class="files">
+    <button type="button" id="choose-listed" title="The list of the recordings, with the classifier's agreement with their annotations: choose one to open" hidden>Recordings…</button>
+    <input autocomplete="off" type="file" id="listed-file" accept=".h5,.hdf5" class="hidden-input" aria-label="The signal file of the recording chosen in the list (h5)">
+    <button type="button" id="choose-signal" class="primary">Signal file…</button>
+    <input autocomplete="off" type="file" id="signal-file" accept=".h5,.hdf5" class="hidden-input" aria-label="Signal file (h5)">
+    <button type="button" id="choose-annotation" disabled>Annotation file…</button>
+    <input autocomplete="off" type="file" id="annotation-file" accept=".h5,.hdf5" class="hidden-input" aria-label="Annotation file (h5)">
+    <button type="button" id="close-annotation" class="quiet" hidden>Remove annotations</button>
+    <button type="button" id="save" disabled title="Available once every window is scored">Save results</button>
+    <a id="help" class="help-link" href="help.html" target="_blank" rel="noopener" title="The user guide, in another tab: quick starts, the page in detail, the layout of the h5 files">Help</a>
+  </div>
+  <p id="engine-status" class="status" role="status">Starting the engine…</p>
+</header>
+
+<div id="message" class="message" role="alert" hidden></div>
+<div id="ask" class="ask" role="alertdialog" aria-labelledby="ask-text" hidden>
+  <p id="ask-text"></p>
+  <button type="button" id="ask-yes" class="primary">Yes</button>
+  <button type="button" id="ask-no">Cancel</button>
+</div>
+
+<section id="catalogue" class="catalogue" aria-labelledby="catalogue-title" hidden>
+  <div class="catalogue-head">
+    <h2 id="catalogue-title">Recordings</h2>
+    <p id="catalogue-says" class="status" role="status"></p>
+    <button type="button" id="catalogue-clear" class="quiet">Clear filters</button>
+    <button type="button" id="catalogue-close">Close the list</button>
+  </div>
+  <p id="catalogue-note" class="note"></p>
+  <p id="catalogue-source" class="note catalogue-source" hidden>
+    <span id="catalogue-source-says" role="status"></span>
+    <button type="button" id="lab-connect" hidden></button>
+  </p>
+  <div class="catalogue-filters" role="group" aria-label="Filters">
+    <label>Cohort <select autocomplete="off" id="catalogue-cohort"></select></label>
+    <label>Annotated
+      <select autocomplete="off" id="catalogue-annotated">
+        <option value="">any</option><option value="yes">yes</option><option value="no">no</option>
+      </select>
+    </label>
+    <label>Annotated by <select autocomplete="off" id="catalogue-annotator"></select></label>
+    <label title="Whether the classifier was fitted on the person">Fitted on
+      <select autocomplete="off" id="catalogue-fitted">
+        <option value="">any</option><option value="yes">yes</option><option value="no">no</option>
+      </select>
+    </label>
+    <label>Sex
+      <select autocomplete="off" id="catalogue-sex">
+        <option value="">any</option><option value="F">F</option><option value="M">M</option>
+        <option value="unknown">not known</option>
+      </select>
+    </label>
+    <label>Identifier <input autocomplete="off" type="search" id="catalogue-text" placeholder="subject or file"></label>
+    <span class="range">Agreement
+      <input autocomplete="off" type="number" id="catalogue-agreement_min" step="0.05" min="0" max="1" placeholder="from" aria-label="Agreement: from">
+      <input autocomplete="off" type="number" id="catalogue-agreement_max" step="0.05" min="0" max="1" placeholder="to" aria-label="Agreement: to">
+    </span>
+    <span class="range">AUC
+      <input autocomplete="off" type="number" id="catalogue-auc_min" step="0.05" min="0" max="1" placeholder="from" aria-label="AUC: from">
+      <input autocomplete="off" type="number" id="catalogue-auc_max" step="0.05" min="0" max="1" placeholder="to" aria-label="AUC: to">
+    </span>
+    <span class="range">Cases
+      <input autocomplete="off" type="number" id="catalogue-cases_min" min="0" placeholder="from" aria-label="Cases: from">
+      <input autocomplete="off" type="number" id="catalogue-cases_max" min="0" placeholder="to" aria-label="Cases: to">
+    </span>
+    <span class="range">Age
+      <input autocomplete="off" type="number" id="catalogue-age_min" step="1" min="0" placeholder="from" aria-label="Age: from">
+      <input autocomplete="off" type="number" id="catalogue-age_max" step="1" min="0" placeholder="to" aria-label="Age: to">
+    </span>
+    <span class="range">BMI
+      <input autocomplete="off" type="number" id="catalogue-bmi_min" step="1" min="0" placeholder="from" aria-label="BMI: from">
+      <input autocomplete="off" type="number" id="catalogue-bmi_max" step="1" min="0" placeholder="to" aria-label="BMI: to">
+    </span>
+  </div>
+  <div id="catalogue-scroll" class="catalogue-scroll" tabindex="0" aria-label="The list of recordings">
+    <table class="catalogue-table">
+      <thead><tr id="catalogue-columns"></tr></thead>
+      <tbody id="catalogue-rows"></tbody>
+    </table>
+  </div>
+  <div class="catalogue-pages">
+    <button type="button" id="catalogue-previous">Previous</button>
+    <span id="catalogue-page"></span>
+    <button type="button" id="catalogue-next">Next</button>
+  </div>
+</section>
+
+<section id="welcome" class="welcome">
+  <div id="drop-zone" class="drop-zone">
+    <p class="drop-title">Choose a signal file (.h5), or drop it here</p>
+    <p>The page shows the breathing signal, its quality index, the annotations of an annotation file if you add one,
+       and the score of the 60-s classifier, computed on this computer.</p>
+    <p class="note">The file stays on this computer: nothing is sent anywhere.</p>
+    <p id="welcome-listed" hidden>Or choose a recording in the list: “Recordings…”, at the top of the page.</p>
+  </div>
+</section>
+
+<main id="workspace" hidden>
+  <div class="toolbar" role="toolbar" aria-label="Display">
+    <label>Channel
+      <select autocomplete="off" id="channel"></select>
+    </label>
+    <span id="channel-note" class="note" hidden></span>
+    <button type="button" id="score-channel" hidden title="Run the preprocessing and the classifier on the channel shown: the scores, the quality index and the annotations then become this channel's">Score this channel</button>
+    <fieldset class="segmented" aria-label="Signal shown">
+      <legend>Signal</legend>
+      <input autocomplete="off" type="radio" name="view" id="view-raw" value="raw" checked><label for="view-raw">Raw</label>
+      <input autocomplete="off" type="radio" name="view" id="view-pre" value="pre"><label for="view-pre">Preprocessed</label>
+    </fieldset>
+    <label>Amplitude
+      <select autocomplete="off" id="amplitude">
+        <option value="report">−2.5 to 2.5 (as the reports)</option>
+        <option value="fit">whole range of the signal</option>
+      </select>
+    </label>
+    <label>Annotation lane
+      <select autocomplete="off" id="lane" disabled><option value="">no annotation file loaded</option></select>
+    </label>
+    <label class="check" id="sighs-label" title="Sighs marked in the annotation file, as dashed lines over the signal"><input autocomplete="off" type="checkbox" id="sighs" checked disabled> Sighs</label>
+    <label>Threshold
+      <select autocomplete="off" id="threshold"></select>
+    </label>
+  </div>
+
+  <div class="layout">
+    <div class="plot-column">
+      <div class="navbar" role="toolbar" aria-label="Navigation">
+        <span class="nav-title" title="Drag the signal to move along the recording. The wheel zooms where the pointer is; Shift + wheel moves. Keys: ← → by one view, + − to zoom.">Navigation</span>
+        <span id="nav-paged-label" class="nav-length" title="The length of a view: 300 s as a page of the reports, or what the zoom made of it">Pages of 300 s</span>
+        <span id="paged-controls" class="group">
+          <button type="button" id="prev" title="Previous view (←)">◀ Previous</button>
+          <button type="button" id="next" title="Next view (→)">Next ▶</button>
+          <button type="button" id="zoom-in" title="Zoom in (+)">Zoom in</button>
+          <button type="button" id="zoom-out" title="Zoom out (−)">Zoom out</button>
+          <button type="button" id="reset" title="Back to a 300-s page">300 s</button>
+        </span>
+        <span id="position" class="position" aria-live="off"></span>
+      </div>
+      <div id="lanes-box" class="lanes-box" tabindex="0" aria-label="The signal, its annotations, its quality index and the classifier's score">
+        <canvas id="lanes" class="lanes"></canvas>
+      </div>
+      <div id="readout" class="readout" aria-live="off">Point at the signal to read the time, the annotation, the quality index and the score there.</div>
+      <div class="overview-box">
+        <canvas id="overview" class="overview" title="The whole recording: click or drag to move the view"></canvas>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="Recording and classifier">
+      <section id="review-section" hidden>
+        <h2>Consensus</h2>
+        <p id="review-status" class="review-status" role="status"></p>
+        <p id="review-note" class="note review-note" hidden></p>
+        <div class="review-buttons">
+          <button type="button" id="review-prev" title="The stretch before">◀</button>
+          <button type="button" id="review-next" title="The stretch after">▶</button>
+          <button type="button" id="review-next-open" class="primary" title="The next stretch without an answer (Enter)">Next unanswered</button>
+        </div>
+        <div class="review-buttons">
+          <button type="button" id="review-unknown" title="Neither half can be said right: the consensus says “Don't know” there (key c)">Cannot tell</button>
+          <button type="button" id="review-withdraw" title="The stretch has no answer again">Withdraw the answer</button>
+        </div>
+        <p class="note">On the keyboard, with the lanes selected: ↑ the upper half, ↓ the lower half, c cannot tell, Enter the next
+           unanswered stretch.</p>
+        <ol id="review-list" class="review-list" aria-label="The stretches where the annotation and the classifier disagree"></ol>
+        <div class="review-buttons">
+          <button type="button" id="review-reveal" title="Once every stretch is answered: shows which half was the annotator's and which the classifier's. The answers are then fixed.">Reveal</button>
+          <button type="button" id="review-restart" title="Drops the answers and lists the stretches again, in a new order">Start over</button>
+        </div>
+        <label class="review-name">Your name
+          <input autocomplete="off" spellcheck="false" type="text" id="review-name" maxlength="32">
+        </label>
+        <p id="review-name-note" class="note"></p>
+        <p id="review-blind" class="note"></p>
+      </section>
+      <section id="annotate-section" hidden>
+        <h2>Annotate</h2>
+        <p id="annotate-status" class="review-status" role="status"></p>
+        <p id="annotate-note" class="note review-note" hidden></p>
+        <label id="annotate-start-box" class="review-name" hidden>Start from
+          <select autocomplete="off" id="annotate-start"></select>
+        </label>
+        <div id="annotate-marks" class="mark-buttons" role="group" aria-label="Mark in hand"></div>
+        <p id="annotate-hand" class="note"></p>
+        <div class="review-buttons">
+          <button type="button" id="annotate-accept" class="primary" title="Confirms every proposed stretch not yet confirmed in the span shown, and nothing outside it (key a)">Accept the page</button>
+          <button type="button" id="annotate-undo" title="Takes back the last operation of this session (Ctrl+Z)">Undo</button>
+          <button type="button" id="annotate-next" title="Brings the next proposed stretch not yet confirmed into view (Enter)">Next unconfirmed</button>
+        </div>
+        <p class="note">Drag along the lane to put the mark in hand on a stretch; click a faint run to confirm it. On the
+           keyboard, with the lanes selected: o r d n e choose the mark, a accepts the page, Enter goes to the next
+           unconfirmed stretch, Ctrl+Z undoes.</p>
+        <div class="review-buttons">
+          <button type="button" id="annotate-restart" title="Drops the operations of this session; a lane saved earlier stays as saved">Start over</button>
+        </div>
+        <label class="review-name">Your name
+          <input autocomplete="off" spellcheck="false" type="text" id="annotate-name" maxlength="32">
+        </label>
+        <p id="annotate-name-note" class="note"></p>
+        <p id="annotate-blind" class="note"></p>
+      </section>
+      <section>
+        <h2>Recording</h2>
+        <dl id="facts"></dl>
+        <div id="cohort-box" class="cohort-box" hidden>
+          <label for="cohort">The file does not say its cohort</label>
+          <select autocomplete="off" id="cohort"></select>
+          <p class="note">It is needed to know whether the classifier was fitted on this person.</p>
+        </div>
+        <ul id="warnings" class="warnings"></ul>
+      </section>
+      <section>
+        <h2>Score of the 60-s classifier</h2>
+        <div class="progress-row">
+          <progress id="progress" value="0" max="1"></progress>
+          <span id="progress-text">no window yet</span>
+          <button type="button" id="cancel" hidden>Stop</button>
+          <button type="button" id="resume" hidden>Continue</button>
+        </div>
+        <p id="model-used" class="note"></p>
+        <dl id="windows"></dl>
+        <h3>Processing time on this computer</h3>
+        <dl id="timings"></dl>
+      </section>
+      <section>
+        <h2>Agreement with the annotation lane</h2>
+        <div id="agreement"><p class="note">No annotation lane is shown.</p></div>
+      </section>
+      <section>
+        <h2>Legend</h2>
+        <div id="legend"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

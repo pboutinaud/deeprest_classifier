@@ -1,0 +1,184 @@
+{
+ "what": "The settings of the window set the 60-s classifier was fitted on, as read by `unified_kwargs_from_config`; `sqi_window_s` is the window of the SQI lane of the 473 page.",
+ "sqi_window_s": 60,
+ "config": {
+  "version": "1.0.0",
+  "created_at": "2026-12-09T18:14:56.735593",
+  "parameters": {
+   "window_duration": 60,
+   "overlap": 0.75,
+   "target_fs": 200,
+   "sqi_window": 10,
+   "sqi_step": 5,
+   "min_sqi": 0.7,
+   "normalization": "zscore",
+   "clip_percentile": 0.5,
+   "zero_fraction_threshold": 0.15,
+   "exclude_start_padding": true,
+   "time_from_applied_factor": true,
+   "exclude_end_padding": true
+  },
+  "datasets": {
+   "HCP": {
+    "channel": "CLEAN - Respiration",
+    "original_fs": 400
+   },
+   "Pequena": {
+    "channel": "CLEAN - RespAbdominal",
+    "original_fs": 200
+   },
+   "PredicAlert_EEG": {
+    "channel": "CLEAN - Resp Abd",
+    "original_fs": 1024,
+    "alt_channels": [
+     "CLEAN - RESPI - Custom, DA100C"
+    ],
+    "alt_original_fs": 1000
+   },
+   "PredicAlert_IRM": {
+    "channel": "CLEAN - RESPI - TSD160A - Differential Pressure",
+    "original_fs": 1000
+   },
+   "ID1000": {
+    "channel": "CLEAN - respiratory",
+    "original_fs": 496
+   },
+   "PIOP1": {
+    "channel": "CLEAN - respiratory",
+    "original_fs": 496
+   },
+   "PIOP2": {
+    "channel": "CLEAN - respiratory",
+    "original_fs": 496
+   },
+   "IShare": {
+    "channel": "CLEAN - Respi",
+    "original_fs": 200
+   }
+  },
+  "source_data": "data/extracted_v2",
+  "output_dir": "/bigdata/boutinaud/gitlab/deeprest/data/training_v3_polarity_60s",
+  "metadata_source": "data/signal_data_summary.xlsx",
+  "filter": {
+   "enabled": true,
+   "type": "butterworth",
+   "lowcut": 0.1,
+   "highcut": 0.5,
+   "order": 4
+  },
+  "edge_handling": {
+   "enabled": true,
+   "edge_duration": 5.0,
+   "nan_threshold": 0.1,
+   "amplitude_threshold": 5.0,
+   "max_interpolation_gap": 1.0
+  },
+  "alignment": {
+   "enabled": true,
+   "method": "positive_zero_crossing",
+   "max_search_seconds": 5.0,
+   "min_positive_duration": 0.1,
+   "max_attempts": 2,
+   "fallback": "local_minimum",
+   "add_backward_segment": true
+  },
+  "frequency_homogenization": {
+   "enabled": true,
+   "target_rate_hz": 0.25,
+   "reference_duration": 480.0,
+   "search_limit": 600.0,
+   "search_limit_fraction": 0.5,
+   "min_sqi": 0.7,
+   "min_rate_hz": 0.1,
+   "max_rate_hz": 0.6,
+   "min_confidence": 0.3,
+   "max_stretch_factor": 2.0,
+   "min_stretch_factor": 0.5,
+   "min_reference_duration": 60.0,
+   "reference_duration_fallback": true
+  },
+  "shape_normalisation": {
+   "enabled": true,
+   "transformer_path": "data/training_v2_polarity_60s/reference_quantile_transformer_bimodal.pkl",
+   "imported_from": "data/training_polarity_60s/reference_quantile_transformer_bimodal.pkl",
+   "method": "quantile_bimodal",
+   "min_std": 0.5,
+   "alpha": 1.0
+  },
+  "nan_fill": {
+   "enabled": true,
+   "threshold_s": 1.0
+  },
+  "polarity_correction": {
+   "enabled": true,
+   "method": "skewness",
+   "trim_fraction": 0.1,
+   "min_abs_skewness": 0.05,
+   "iqr_factor": 1.5,
+   "min_effective_duration_s": 20
+  },
+  "annotations": {
+   "enabled": true,
+   "types": {
+    "drowsiness": {
+     "enabled": true,
+     "channel": {
+      "PredicAlert_EEG": "respi_abd",
+      "Pequena": "respi_abd",
+      "HCP": "respi",
+      "IShare": "respi",
+      "ID1000": "respi",
+      "PIOP1": "respi",
+      "PIOP2": "respi",
+      "default": "respi_abd"
+     },
+     "annotator_priority": [
+      "Expert",
+      "etard",
+      "Elpidio",
+      "clement971"
+     ]
+    },
+    "sigh": {
+     "enabled": true,
+     "channel": {
+      "PredicAlert_EEG": "respi_abd",
+      "Pequena": "respi_abd",
+      "HCP": "respi",
+      "IShare": "respi",
+      "ID1000": "respi",
+      "PIOP1": "respi",
+      "PIOP2": "respi",
+      "default": "respi_abd"
+     },
+     "annotator_priority": [
+      "Expert",
+      "etard",
+      "Elpidio",
+      "clement971"
+     ]
+    },
+    "perclo": {
+     "enabled": true,
+     "channel": "video",
+     "annotator_priority": [
+      "Expert"
+     ]
+    }
+   },
+   "sources": {
+    "PredicAlert_EEG": "data/extracted_v2/PredicAlert_EEG/Annotations/",
+    "Pequena": "data/extracted_v2/Pequena/Annotations/",
+    "HCP": "data/extracted_v2/HCP/Annotations/",
+    "IShare": "data/extracted_v2/IShare/Annotations/",
+    "ID1000": "data/extracted_v2/ID1000/Annotations/",
+    "PIOP1": "data/extracted_v2/PIOP1/Annotations/",
+    "PIOP2": "data/extracted_v2/PIOP2/Annotations/",
+    "PredicAlert_IRM": "data/extracted/PredicAlert_IRM/Annotations/"
+   }
+  }
+ },
+ "sources": {
+  "data/training_v3_polarity_60s/config.json": "faf7143d2b18c71a8a98977d057ff0d172420cfc7a0e7bd02666efcfbe333578"
+ }
+}

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<!-- Made by scripts/signal_viewer/build.py from scripts/signal_viewer/USER_GUIDE.md: edit the guide, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Breathing signal viewer — user guide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<p class="to-app"><a href="index.html">Open the viewer</a></p>
+<main>
+<h1 id="breathing-signal-viewer--user-guide">Breathing signal viewer — user guide</h1>
+<p>The viewer is a web page: <a href="https://pboutinaud.github.io/deeprest_classifier/" target="_blank" rel="noopener">https://pboutinaud.github.io/deeprest_classifier/</a></p>
+<p>It shows a breathing recording, the quality of the signal, the annotations made on it, and the score of a
+classifier that estimates, minute by minute, whether the breathing is <strong>oscillating</strong> (its amplitude rises and
+falls in slow waves, as seen in drowsiness) or <strong>regular</strong>. Everything is computed in your browser: a file you
+load stays on your computer.</p>
+<p>Contents:</p>
+<ol>
+<li><a href="#1-quick-start-your-own-files">Quick start: your own files</a></li>
+<li><a href="#2-quick-start-the-list-of-recordings-and-the-lab-server">Quick start: the list of recordings and the lab server</a></li>
+<li><a href="#3-the-page-in-detail">The page in detail</a></li>
+<li><a href="#4-the-three-activities">The three activities</a></li>
+<li><a href="#5-saving-your-work">Saving your work</a></li>
+<li><a href="#6-the-list-of-recordings-in-detail">The list of recordings in detail</a></li>
+<li><a href="#7-the-lab-server-in-detail">The lab server in detail</a></li>
+<li><a href="#8-the-expected-structure-of-the-h5-files">The expected structure of the h5 files</a></li>
+<li><a href="#9-when-something-does-not-work">When something does not work</a></li>
+</ol>
+<hr />
+<h2 id="1-quick-start-your-own-files">1. Quick start: your own files</h2>
+<p>You need one <strong>signal file</strong> (<code>.h5</code>) and, if the recording was annotated, its <strong>annotation file</strong> (<code>.h5</code>). In the
+data as delivered, the two have the same name and sit in two folders of the cohort: <code>Preprocessed/</code> for the
+signal, <code>Annotations/</code> for the annotations.</p>
+<p><img src="guide/first_page.png" alt="The page as it opens" /></p>
+<p><em>Figure 1 — the page as it opens.</em>
+<strong>1</strong> the activity (leave it on View to look at a recording) ·
+<strong>2</strong> the list of recordings (section 2) ·
+<strong>3</strong> load a signal file from your computer ·
+<strong>4</strong> load its annotation file: greyed until a signal file is loaded, as is <strong>Save results</strong> beside it until the
+scores are computed ·
+<strong>5</strong> the state of the page: wait for &quot;The engine is ready&quot; ·
+<strong>6</strong> a signal file can also be dropped here ·
+<strong>7</strong> this guide, in another tab.</p>
+<ol>
+<li>Open <a href="https://pboutinaud.github.io/deeprest_classifier/" target="_blank" rel="noopener">https://pboutinaud.github.io/deeprest_classifier/</a> in a recent Chrome, Edge or Firefox.
+The first visit downloads about 40 MB and takes a little longer.</li>
+<li>Click <strong>Signal file…</strong> and choose the signal file, or drop the file on the page.
+The breathing channel is selected for you. The signal and its quality index are drawn at once; the
+classifier's scores then arrive one after the other (0.1 to 0.5 s each, depending on the computer).</li>
+<li>Click <strong>Annotation file…</strong> and choose the annotation file of the same recording (optional).
+The annotations appear as a coloured band under the signal. A file made for another recording is refused, and
+the page says why.</li>
+<li>Move in the recording: <strong>Previous</strong> / <strong>Next</strong> change page (300 s each), <strong>Zoom in</strong> / <strong>Zoom out</strong> change the
+span, dragging the signal with the mouse moves it, the mouse wheel zooms where the pointer is. The small strip
+at the bottom shows the whole recording: click in it to jump there.</li>
+<li>Point at the signal to read, under the plot, the time, the annotation, the quality index and the score there.</li>
+</ol>
+<p>That is all that is needed to look at a recording. To keep the classifier's results in a file, click
+<strong>Save results</strong> once every score is computed (section 5).</p>
+<h2 id="2-quick-start-the-list-of-recordings-and-the-lab-server">2. Quick start: the list of recordings and the lab server</h2>
+<p>The page also carries the list of the 7 017 recordings of the project's data, so that you can find a recording
+instead of looking for it on your disk, for example the ones where the classifier disagrees most with the
+annotators.</p>
+<ol>
+<li>Click <strong>Recordings…</strong> at the top of the page. The list opens on the annotated recordings, those of lowest
+agreement between the classifier and the annotation first.</li>
+<li>Filter and order with the controls above the table (cohort, annotator, sex, agreement between two bounds, part
+of an identifier…). Click a column's title to order by it.</li>
+<li>Click a row to open that recording.</li>
+</ol>
+<p><img src="guide/recordings.png" alt="The list of recordings, before the lab server is asked" /></p>
+<p><em>Figure 2 — the list of recordings, opened without a connection to the lab server.</em>
+<strong>1</strong> the line that says where recordings come from: here your own copy, the lab server not asked yet ·
+<strong>2</strong> the button that connects to the lab server (needs the VPN and Chrome, see below) ·
+<strong>3</strong> the filters; they combine ·
+<strong>4</strong> removes every filter ·
+<strong>5</strong> a column's title: click it to order the list; the arrow shows the order ·
+<strong>6</strong> a recording: click anywhere on its row to open it ·
+<strong>7</strong> closes the list (when a recording is loaded, the button reads &quot;Back to the recording&quot;).</p>
+<p>What happens at step 3 depends on where you are:</p>
+<table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>What a click on a row does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Without the lab's VPN</strong> (anywhere, any browser)</td>
+<td>The page names the file and asks you to pick it in <strong>your own copy</strong> of the data. A file that is not that recording is refused.</td>
+</tr>
+<tr>
+<td><strong>On the lab network or its VPN, in Chrome, connected to the lab server</strong></td>
+<td>The recording and its annotation file come <strong>from the lab server</strong>. You need no copy of the data.</td>
+</tr>
+</tbody>
+</table>
+<p>To connect to the lab server:</p>
+<ol>
+<li><strong>Connect the lab's VPN</strong> (or be on the lab network). The server is a machine of the lab, at the address
+<code>http://10.144.197.142:8485</code>: it cannot be reached from the open internet.</li>
+<li>Use <strong>Chrome</strong>. Firefox does not let a public web page talk to a machine on a private network; in Firefox the
+page tells you so and keeps asking for your own copy.</li>
+<li>Open the list (<strong>Recordings…</strong>). A line under the title says where recordings come from. Click
+<strong>Connect to the lab server</strong>.</li>
+<li>Chrome asks once whether this site may reach devices on your local network: <strong>allow</strong> it.</li>
+<li>The line now reads &quot;Recordings come from the lab server (http://10.144.197.142:8485), reduced to the
+breathing channel the pipeline reads.&quot; Click a row: the recording opens, with its annotations.</li>
+</ol>
+<p>On later visits Chrome remembers your answer and the page connects by itself when you open the list. If the VPN is
+off or the server is not running, the page says after 5 seconds that the server did not answer, and rows go back
+to asking for your own copy: nothing else changes.</p>
+<p>A recording that comes from the lab server holds <strong>one channel only</strong>, the breathing channel the classifier
+reads, to make it quick to send. The other channels are in the whole file.</p>
+<hr />
+<h2 id="3-the-page-in-detail">3. The page in detail</h2>
+<p><img src="guide/view.png" alt="A recording and its annotations in the View activity" /></p>
+<p><em>Figure 3 — a 15-minute recording and its annotation file in the View activity; the first 300 s are shown.</em></p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>What it is</th>
+<th>More below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The activity: View, Annotate or Consensus</td>
+<td><a href="#4-the-three-activities">section 4</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The list of recordings</td>
+<td><a href="#6-the-list-of-recordings-in-detail">section 6</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Loads a signal file from your computer</td>
+<td><a href="#the-header">The header</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Loads the annotation file of the recording shown; <strong>Remove annotations</strong>, beside it, takes it away</td>
+<td><a href="#the-header">The header</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Downloads the classifier's results and your work in one file</td>
+<td><a href="#5-saving-your-work">section 5</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>The channel drawn; the breathing channel is chosen at loading</td>
+<td><a href="#the-controls-above-the-plot">The controls</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>The signal as recorded (Raw) or as the classifier receives it (Preprocessed)</td>
+<td><a href="#the-controls-above-the-plot">The controls</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>The vertical scale of the signal</td>
+<td><a href="#the-controls-above-the-plot">The controls</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Whose annotations are shown, when the file holds several; the <strong>Sighs</strong> box beside it shows or hides the sighs</td>
+<td><a href="#the-controls-above-the-plot">The controls</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>The score from which a window counts as oscillating</td>
+<td><a href="#the-controls-above-the-plot">The controls</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Moving in the recording: previous and next page, zoom, back to pages of 300 s. At the right of that line: the span shown</td>
+<td><a href="#1-quick-start-your-own-files">Quick start</a>, step 4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>The signal. Behind it, the classifier's score: red where it is above the threshold (oscillating), blue where it is below (regular), paler near the threshold</td>
+<td><a href="#the-plot">The plot</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>The annotations: blue Regular, red Oscillating, grey Don't know, ochre Not quotable, pale where nothing was marked</td>
+<td><a href="#the-plot">The plot</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>The quality index of the signal (green area) and the classifier's score (purple line, one point per window); the dashed line is the threshold</td>
+<td><a href="#the-plot">The plot</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>The values under the pointer: time, annotation, quality index, score</td>
+<td><a href="#1-quick-start-your-own-files">Quick start</a>, step 5</td>
+</tr>
+<tr>
+<td>16</td>
+<td>The whole recording, the part shown framed; click in it to jump there. Its lower band is the score along the recording</td>
+<td><a href="#the-plot">The plot</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td>The facts of the recording</td>
+<td><a href="#the-side-panel">The side panel</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td>The classifier's figures for this recording, then the processing times on your computer. Scroll the panel for the agreement with the annotation and the legend of the colours</td>
+<td><a href="#the-side-panel">The side panel</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td>This guide, in another tab</td>
+<td><a href="#the-header">The header</a></td>
+</tr>
+</tbody>
+</table>
+<p>In this example the classifier and the annotator agree on most of the page: the annotator marked the stretch from
+about 100 s to 160 s as oscillating (red in band 13) and the stretch before it as &quot;Don't know&quot; (grey); the score
+(line in 14) is above the threshold from about 80 s to 190 s (red behind the signal in 12).</p>
+<h3 id="the-header">The header</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activity</strong>: View / Annotate / Consensus</td>
+<td>What you do with the recording (section 4).</td>
+</tr>
+<tr>
+<td><strong>Recordings…</strong></td>
+<td>Opens the list of recordings (section 6).</td>
+</tr>
+<tr>
+<td><strong>Signal file…</strong></td>
+<td>Loads a signal file from your computer.</td>
+</tr>
+<tr>
+<td><strong>Annotation file…</strong></td>
+<td>Loads the annotation file of the recording shown.</td>
+</tr>
+<tr>
+<td><strong>Remove annotations</strong></td>
+<td>Takes the annotation file away; the recording stays.</td>
+</tr>
+<tr>
+<td><strong>Save results</strong></td>
+<td>Downloads one file with the classifier's results and your work (section 5).</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Opens this guide in another tab; the recording shown stays as it is.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-plot">The plot</h3>
+<p>From top to bottom:</p>
+<ul>
+<li><strong>The signal.</strong> Behind it, a colour gives the classifier's score: white at the threshold, more and more red
+above it (oscillating), more and more blue below it (regular). Where there is no colour, there is no score.
+Dashed vertical lines mark the sighs, when the annotation file holds them; the <strong>Sighs</strong> box hides them.</li>
+<li><strong>The annotation band</strong> (&quot;Annot.&quot;): the marks of the annotation lane chosen. The marks are Oscillating,
+Regular, Don't know, Not quotable, or nothing.</li>
+<li><strong>Quality index and score</strong> (&quot;SQI / score&quot;): the green area is the quality index of the signal, from 0 (unusable)
+to 1 (clean); the purple line is the classifier's score, from 0 to 1; the dashed horizontal line is the
+threshold.</li>
+<li><strong>The strip</strong> at the bottom: the whole recording, with the part shown framed.</li>
+</ul>
+<h3 id="the-controls-above-the-plot">The controls above the plot</h3>
+<ul>
+<li><strong>Channel</strong>: the channels of the file. The breathing channel is selected when the file is loaded. Choosing
+another channel changes the signal drawn, nothing else: the scores, the quality index and the annotations stay
+those of the breathing channel. <strong>Score this channel</strong> computes them again for the channel shown (useful for the
+second breathing belt of a sleep recording, or for a file from another source).</li>
+<li><strong>Signal</strong>: <strong>Raw</strong> shows the recording as stored; <strong>Preprocessed</strong> shows it as the classifier receives it
+(filtered, and rescaled in time so that every recording has the same breathing rate). One at a time.</li>
+<li><strong>Amplitude</strong>: a fixed scale from −2.5 to 2.5, the same for every recording, or the whole range of the signal.</li>
+<li><strong>Annotation lane</strong>: which annotator's marks are shown, when the file holds several.</li>
+<li><strong>Threshold</strong>: the score from which a window counts as oscillating. 0.450 is the general value; 0.409 suits
+recordings made in an MRI scanner, 0.588 recordings made with a belt during sleep. Changing it moves the dashed
+line, the colours and the counts. It does not change the scores.</li>
+</ul>
+<h3 id="the-time-axis">The time axis</h3>
+<p>All the lanes are drawn on the time of the recording. Two things follow from the preprocessing:</p>
+<ul>
+<li>The classifier reads the signal in <strong>windows of 60 seconds of preprocessed signal</strong>. Because the preprocessing
+rescales time, a window covers a little more or a little less than 60 s of the recording; the panel gives the
+exact value (&quot;one window: 60 s of preprocessed signal = 46.8 s of this recording&quot;, for example). A second scale
+above the plot gives the preprocessed seconds.</li>
+<li>The <strong>preprocessed signal is shorter</strong> than the recording: it exists only inside the windows that were kept, so a
+few seconds are missing at both ends, and so are the stretches where the quality was too low. Those stretches
+are tinted; they have no score.</li>
+</ul>
+<h3 id="the-side-panel">The side panel</h3>
+<ul>
+<li><strong>Recording</strong>: file, subject, session, cohort, channel, sampling rate, duration, the time factor of the
+preprocessing, the quality index.</li>
+<li><strong>Score of the 60-s classifier</strong>: how many windows were kept and scored, how many are at or above the threshold,
+the mean score, which version of the classifier scored the recording, and the processing times on your computer.
+<strong>Stop</strong> pauses the scoring; it can be continued.</li>
+<li><strong>Agreement with the annotation lane</strong>, when an annotation lane is shown: how often the classifier's decision equals
+the annotator's mark, counted every 5 s where the annotator wrote Oscillating or Regular.</li>
+</ul>
+<h3 id="what-the-score-is-and-is-not">What the score is, and is not</h3>
+<ul>
+<li>The score is the classifier's estimate that the breathing in a window is oscillating. It was learned from the
+annotators' marks. <strong>It is not a clinical measure of sleepiness.</strong></li>
+<li>For a person whose data were used to build the classifier, the page uses versions of the classifier built
+without that person, so that the score is not flattered. The panel says which was used. To know this the page
+needs the cohort: it reads it from the file, and asks you when the file does not say it.</li>
+<li>A file from another source (another sensor, another sampling rate) gets a score too. Nothing guarantees that the
+classifier is right there.</li>
+</ul>
+<hr />
+<h2 id="4-the-three-activities">4. The three activities</h2>
+<h3 id="view">View</h3>
+<p>The default: look at the recording, the annotations and the classifier. Nothing is made.</p>
+<h3 id="annotate">Annotate</h3>
+<p>For a recording without annotation, or to add your own marks beside those of an annotation file.</p>
+<ul>
+<li>The annotation band starts as the classifier's decision, drawn <strong>faint</strong>: a proposal. What you confirm is drawn
+<strong>solid</strong>. <strong>Only what you confirmed is saved.</strong></li>
+<li>Choose a mark (keys: <code>o</code> Oscillating, <code>r</code> Regular, <code>d</code> Don't know, <code>n</code> Not quotable, <code>e</code> Erase) and <strong>drag along
+the band</strong> to put it on a stretch.</li>
+<li><strong>Click a faint stretch</strong> to accept the proposal there; <strong>Accept the page</strong> (<code>a</code>) accepts every proposed stretch
+of the span shown. Nothing outside the span shown is ever accepted.</li>
+<li><strong>Undo</strong> is Ctrl+Z. <strong>Next unconfirmed</strong> (Enter) brings the next proposed stretch into view. The page says what
+share of the recording is confirmed.</li>
+<li>Type <strong>your name</strong> in the block (letters, digits, hyphens): it names your lane in the saved file.</li>
+<li>To continue another day, load the file you saved as the annotation file.</li>
+</ul>
+<p>You see the classifier while you annotate, and the saved file records it. Such marks should not be used to measure
+how good the classifier is.</p>
+<h3 id="consensus">Consensus</h3>
+<p>For a recording that has an annotation: where the annotator and the classifier disagree, you say which is right
+<strong>without knowing which is which</strong>.</p>
+<ul>
+<li>Select <strong>Consensus</strong> <em>before</em> loading the recording, or open the page at
+<a href="https://pboutinaud.github.io/deeprest_classifier/#consensus" target="_blank" rel="noopener">https://pboutinaud.github.io/deeprest_classifier/#consensus</a>. The classifier's colours, score and figures are
+then hidden from the start.</li>
+<li>Load the signal file and its annotation file (or choose a row of the list).</li>
+<li>When every window is scored, the band shows one colour where the two agree, and <strong>two halves</strong> where they
+disagree: one half is the annotator's mark, the other the classifier's, in an order drawn at random for each
+stretch.</li>
+<li><strong>Click the half you think is right.</strong> With the keyboard: ↑ / ↓ for the upper or lower half, <code>c</code> for &quot;cannot
+tell&quot;, Enter for the next unanswered stretch. A click on an answered stretch opens it again.</li>
+<li>Very short disagreements (less than 5 s) that are only about the exact moment of a change are settled by the
+page, with the annotator's mark; the page says how many.</li>
+<li>When every stretch is answered, <strong>Reveal</strong> shows whose half was whose and how often you sided with each. After
+the reveal the answers are fixed.</li>
+<li>Type <strong>your name</strong> in the block: it names the consensus lane in the saved file.</li>
+</ul>
+<hr />
+<h2 id="5-saving-your-work">5. Saving your work</h2>
+<p><strong>Save results</strong> is usable once every window is scored, in any activity. The browser downloads one file, named
+after the signal file with <code>_viewer.h5</code> at the end. The files you loaded are never modified.</p>
+<p>The saved file is an annotation file (section 8) that holds:</p>
+<ul>
+<li>everything the annotation file you loaded held, unchanged;</li>
+<li>the classifier's results: the score along the recording, the windows with their times and scores, and the
+classifier's decision as a lane named <code>Classifier_{group}_60s</code>;</li>
+<li>your lane, if you made one: <code>Drowsiness_{group}_{your name}</code> from Annotate, <code>Consensus_{group}_{your name}</code> from
+Consensus, with the details of how it was made.</li>
+</ul>
+<p>It can be loaded back with <strong>Annotation file…</strong>, with the same signal file, to see it again or to continue.</p>
+<p>Nothing is kept in the browser. If you leave the page, or load another file, with answers or marks that are not
+saved, the page warns you first.</p>
+<hr />
+<h2 id="6-the-list-of-recordings-in-detail">6. The list of recordings in detail</h2>
+<p>One row per signal file. The columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cohort, Subject, Session, File</td>
+<td>Which recording.</td>
+</tr>
+<tr>
+<td>Minutes</td>
+<td>Its length.</td>
+</tr>
+<tr>
+<td>Annotated by</td>
+<td>The annotators who marked the breathing channel. Empty: not annotated.</td>
+</tr>
+<tr>
+<td>Agreement</td>
+<td>For an annotated recording: the share of the annotated instants (one every 5 s) where the classifier's decision at 0.450 equals the annotator's mark. 1 is full agreement.</td>
+</tr>
+<tr>
+<td>Cases</td>
+<td>The number of instants the agreement is counted on. A figure on few cases means little.</td>
+</tr>
+<tr>
+<td>AUC</td>
+<td>How well the score ranks the oscillating instants above the regular ones (1 is perfect, 0.5 is chance). Empty when the annotator used one of the two marks only.</td>
+</tr>
+<tr>
+<td>Fitted on</td>
+<td>Whether this person's data were used to build the classifier. The figures are then those of the versions built without them.</td>
+</tr>
+<tr>
+<td>Sex, Age, BMI</td>
+<td>Where known. For some cohorts only an age range is shown, for others nothing.</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Why an annotated recording has no figure.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Every column can filter, and the filters combine. <strong>Clear filters</strong> removes them all.</li>
+<li>A click on a column's title orders the rows; rows without a value come last.</li>
+<li>The table shows 100 rows at a time (<strong>Previous</strong> / <strong>Next</strong>).</li>
+<li><strong>Close the list</strong> returns to the recording shown; the list keeps your filters when you open it again.</li>
+<li>The list is opened on the annotated recordings. Set the &quot;Annotated&quot; filter to &quot;any&quot; or &quot;no&quot; to see the others,
+for example to annotate one.</li>
+</ul>
+<p>The figures of the list are those the page itself computes when you open the recording with its annotation file
+and the default settings.</p>
+<hr />
+<h2 id="7-the-lab-server-in-detail">7. The lab server in detail</h2>
+<ul>
+<li><strong>What it is.</strong> A machine of the lab that sends, to the page in your browser, the recording of the row you
+clicked and its annotation file. It only sends; it never receives anything from you. A file you save is
+downloaded to your own computer.</li>
+<li><strong>Who can use it.</strong> Anyone on the lab network or connected to its VPN. There is no account or password on the
+server itself: access is the VPN's. Ask the lab for VPN access.</li>
+<li><strong>Which browser.</strong> Chrome, where it was checked. Edge is built on the same engine and should behave alike.
+Firefox refuses, as explained in section 2; the page then works from your own copy.</li>
+<li><strong>The browser's question.</strong> Chrome protects private networks: a public page may talk to one only after you
+agreed. The question comes at your first click on <strong>Connect to the lab server</strong>. If you declined by mistake,
+open the site's settings in Chrome (the icon at the left of the address), set the local-network permission to
+&quot;Allow&quot;, and reload the page.</li>
+<li><strong>The server must be running.</strong> It is started by hand in the lab. If the page says &quot;did not answer within 5 s —
+the VPN is off, or the server is not running&quot;, check the VPN first, then click <strong>Try the lab server again</strong>;
+if it still does not answer, ask the lab whether the server is up.</li>
+<li><strong>One channel only.</strong> The recording is sent reduced to the breathing channel: 0.5 to 1 MB instead of 4 to 8 MB
+for a scanner recording, 17 MB instead of 630 MB for the longest sleep recording. The scores are the same as
+from the whole file. To see another channel, load the whole file from your own copy.</li>
+<li><strong>Speed.</strong> A scanner recording shows in about 2 s after the click, the longest sleep recording in under 20 s,
+measured inside the lab; through the VPN it depends on your connection.</li>
+</ul>
+<hr />
+<h2 id="8-the-expected-structure-of-the-h5-files">8. The expected structure of the h5 files</h2>
+<p>Both files are HDF5 files (<code>.h5</code>). The viewer reads the layout of the project's data, described here; a file of
+your own that follows it is accepted too. A <a href="#a-minimal-example-in-python">short example</a> is given at the end.</p>
+<h3 id="the-signal-file">The signal file</h3>
+<pre><code>recording.h5
+├── (attributes of the file)
+│     sampling_rate            200            samples per second                     needed (*)
+│     subject_id               &quot;S001&quot;         the person                             optional
+│     session                  &quot;S1&quot;           the session                            optional
+│     h5_path                  &quot;/data/ishare/preprocessed/…&quot;   tells the cohort      optional
+│     channel_names            [...]          the order of the channels in the list  optional
+│     start_padding_samples, end_padding_samples   samples added at the ends         optional
+└── channels/                                                                        needed
+      ├── CLEAN - Respi        one-dimensional array of numbers, one per sample
+      ├── Respi                …
+      └── …                    one dataset per channel
+</code></pre>
+<ul>
+<li>
+<p><strong><code>channels</code></strong> is a group with one one-dimensional dataset per channel (decimal numbers; 32-bit in the project's
+files). A file without this group is refused.</p>
+</li>
+<li>
+<p><strong>The sampling rate</strong> (*) is read from the channel if it carries one, otherwise from the file, under the name
+<code>sampling_rate</code> (also accepted: <code>SamplingRate</code>, <code>SamplingFrequency</code>, <code>sampling_frequency</code>, <code>fs</code>, <code>Fs</code>,
+<code>sample_rate</code>). A file that gives none is refused. A rate that is not a whole number is flagged.</p>
+</li>
+<li>
+<p><strong>The breathing channel</strong> selected at loading is the first of these names found in the file:</p>
+<table>
+<thead>
+<tr>
+<th>Name of the channel</th>
+<th>Cohort it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLEAN - Respiration</code></td>
+<td>HCP</td>
+</tr>
+<tr>
+<td><code>CLEAN - respiratory</code></td>
+<td>ID1000, PIOP1, PIOP2</td>
+</tr>
+<tr>
+<td><code>CLEAN - Respi</code></td>
+<td>IShare</td>
+</tr>
+<tr>
+<td><code>CLEAN - RespAbdominal</code></td>
+<td>Pequena (abdominal belt)</td>
+</tr>
+<tr>
+<td><code>CLEAN - Resp Abd</code></td>
+<td>PredicAlert, EEG recordings</td>
+</tr>
+<tr>
+<td><code>CLEAN - RESPI - Custom, DA100C</code></td>
+<td>PredicAlert, EEG recordings (other device)</td>
+</tr>
+<tr>
+<td><code>CLEAN - RESPI - TSD160A - Differential Pressure</code></td>
+<td>PredicAlert, MRI recordings</td>
+</tr>
+</tbody>
+</table>
+<p>With none of these names, the page asks you to choose the channel.</p>
+</li>
+<li>
+<p><strong><code>subject_id</code> and <code>session</code></strong> are shown in the panel and used to check that an annotation file goes with the
+recording.</p>
+</li>
+<li>
+<p><strong>The cohort</strong> is read from <code>h5_path</code>, a path of the form <code>/data/&lt;cohort&gt;/preprocessed/&lt;file&gt;</code>. Without it the
+page asks for the cohort; it only serves to know whether the classifier was built with this person's data.</p>
+</li>
+<li>
+<p>Any other attribute or dataset is ignored.</p>
+</li>
+</ul>
+<p>Two real examples: an IShare file holds 8 channels of 179 860 samples at 200 Hz (15 minutes, 4.4 MB); a Pequena
+sleep recording holds 39 channels of 434 000 samples (32 MB).</p>
+<h3 id="the-annotation-file">The annotation file</h3>
+<pre><code>annotations.h5
+├── (attributes of the file)
+│     sampling_rate            200            must equal the channel's              needed
+│     subject_id, session                     must equal the signal file's           optional
+│     study_name               &quot;IShare&quot;       tells the cohort                       optional
+├── Drowsiness_respi_clement971      one whole number per sample                     a &quot;lane&quot;
+│     attribute value_to_label   {&quot;0&quot;: &quot;No annotation&quot;, &quot;1&quot;: &quot;Don't know&quot;, …}
+├── Sigh_respi_clement971            …
+└── …                                one dataset per lane, at the root of the file
+</code></pre>
+<ul>
+<li>
+<p><strong>A lane</strong> is a one-dimensional dataset of whole numbers at the root of the file: one code per sample of the
+signal, so <strong>exactly as long as the channel</strong>. A stretch annotated &quot;Regular&quot; is a run of the same code.</p>
+</li>
+<li>
+<p><strong>The name of a lane</strong> is <code>{Type}_{group}_{annotator}</code>:</p>
+<ul>
+<li><em>Type</em>: <code>Drowsiness</code> for the oscillating / regular marks, <code>Sigh</code> for sighs. Lanes the viewer saves also use
+<code>Classifier</code> and <code>Consensus</code>.</li>
+<li><em>group</em>: which signal the lane was made on. <code>respi</code> when the recording has one breathing channel;
+<code>respi_abd</code> and <code>respi_thor</code> for the abdominal and thoracic belts of a sleep recording.</li>
+<li><em>annotator</em>: the name of the person. It must not contain an underscore.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>value_to_label</code></strong>, an attribute of each lane, is a text in JSON that gives the meaning of the codes. For a
+Drowsiness lane:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No annotation</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Don't know</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Not quotable (the signal cannot be judged there)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Oscillating</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Regular</td>
+</tr>
+</tbody>
+</table>
+<p>For a Sigh lane: 0 No annotation, 1 Other sigh, 2 Sigh with apnea, 3 Sigh without apnea, 4 Non-consensual
+sigh.</p>
+</li>
+<li>
+<p><strong>Which lane is shown first</strong>: the Drowsiness lane of the channel's group, from the first annotator present in
+this order: Expert, etard, Elpidio, clement971. Any lane can be chosen in <strong>Annotation lane</strong>.</p>
+</li>
+<li>
+<p><strong>The file is accepted only if</strong> its sampling rate equals the channel's, every lane is as long as the channel,
+and the subject and session equal the signal file's when both files give them. Otherwise it is refused and the
+page gives the reason.</p>
+</li>
+</ul>
+<h3 id="the-file-the-viewer-saves">The file the viewer saves</h3>
+<p>It is an annotation file of the layout above, with, in addition:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Classifier_{group}_60s</code></td>
+<td>The classifier's decision as a lane: 0 no score, 3 Oscillating, 4 Regular, with the threshold used.</td>
+</tr>
+<tr>
+<td><code>feature_model_score</code></td>
+<td>The score along the recording, one number per sample.</td>
+</tr>
+<tr>
+<td><code>feature_windows/</code></td>
+<td>One row per window: its times, its score, and the 19 measures the classifier reads.</td>
+</tr>
+<tr>
+<td><code>Drowsiness_{group}_{name}</code></td>
+<td>Your lane from the Annotate activity, with the codes of the table above.</td>
+</tr>
+<tr>
+<td><code>Consensus_{group}_{name}</code></td>
+<td>Your consensus lane, with the stretches, both sides' marks and your answers as attributes.</td>
+</tr>
+<tr>
+<td>attribute <code>signal_viewer</code></td>
+<td>Which version of the page made the file, when, and what was scored.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-minimal-example-in-python">A minimal example in Python</h3>
+<p>These lines write a signal file and an annotation file that the viewer accepts (with the <code>h5py</code> and <code>numpy</code>
+packages):</p>
+<pre><code class="language-python">import json
+import h5py
+import numpy as np
+
+fs = 200                                    # samples per second
+t = np.arange(15 * 60 * fs) / fs            # 15 minutes
+breathing = np.sin(2 * np.pi * 0.25 * t).astype(&quot;float32&quot;)
+
+with h5py.File(&quot;my_recording.h5&quot;, &quot;w&quot;) as f:
+    f.attrs[&quot;sampling_rate&quot;] = fs
+    f.attrs[&quot;subject_id&quot;] = &quot;S001&quot;          # optional
+    f.attrs[&quot;session&quot;] = &quot;S1&quot;               # optional
+    f.create_dataset(&quot;channels/CLEAN - Respi&quot;, data=breathing)
+
+codes = np.zeros(len(breathing), dtype=&quot;int32&quot;)      # 0 = No annotation
+codes[60 * fs:300 * fs] = 4                          # Regular from 60 s to 300 s
+codes[300 * fs:420 * fs] = 3                         # Oscillating from 300 s to 420 s
+
+with h5py.File(&quot;my_annotations.h5&quot;, &quot;w&quot;) as f:
+    f.attrs[&quot;sampling_rate&quot;] = fs
+    f.attrs[&quot;subject_id&quot;] = &quot;S001&quot;
+    f.attrs[&quot;session&quot;] = &quot;S1&quot;
+    lane = f.create_dataset(&quot;Drowsiness_respi_MyName&quot;, data=codes)
+    lane.attrs[&quot;value_to_label&quot;] = json.dumps({
+        &quot;0&quot;: &quot;No annotation&quot;, &quot;1&quot;: &quot;Don't know&quot;, &quot;2&quot;: &quot;Not quotable&quot;, &quot;3&quot;: &quot;Oscillating&quot;, &quot;4&quot;: &quot;Regular&quot;})
+</code></pre>
+<p>This recording does not say its cohort, so the page asks for it when the file is loaded.</p>
+<hr />
+<h2 id="9-when-something-does-not-work">9. When something does not work</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The page stays on &quot;Starting the engine…&quot; for a long time at the first visit</td>
+<td>It is downloading its engine (about 40 MB). Wait, or reload once.</td>
+</tr>
+<tr>
+<td>An old version of the page</td>
+<td>Reload without the cache (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).</td>
+</tr>
+<tr>
+<td>&quot;The file has no <code>channels</code> group&quot;</td>
+<td>The file is not a signal file of the layout of section 8.</td>
+</tr>
+<tr>
+<td>&quot;This looks like an annotation file&quot;</td>
+<td>You gave the annotation file as the signal file: load the signal file first, then this one with <strong>Annotation file…</strong></td>
+</tr>
+<tr>
+<td>&quot;The file gives no sampling rate&quot;</td>
+<td>Add a <code>sampling_rate</code> attribute to the file (section 8).</td>
+</tr>
+<tr>
+<td>&quot;The annotation file is for another subject / session&quot;, or a lane &quot;has N samples and the channel has M&quot;</td>
+<td>The two files are not of the same recording, or the annotations were made on another channel.</td>
+</tr>
+<tr>
+<td>A row of the list asks for a file you do not have</td>
+<td>You are not connected to the lab server: see section 2.</td>
+</tr>
+<tr>
+<td>&quot;did not answer within 5 s&quot;</td>
+<td>The VPN is off, or the lab server is not running: see section 7.</td>
+</tr>
+<tr>
+<td>&quot;the browser did not allow this page to ask the lab server&quot;</td>
+<td>The browser's question was declined: see section 7.</td>
+</tr>
+<tr>
+<td>&quot;this browser does not let a public page ask a machine of the lab&quot;</td>
+<td>Use Chrome for the lab server; the rest of the page works in this browser.</td>
+</tr>
+<tr>
+<td>No colour and no score on part of the recording</td>
+<td>The signal's quality was too low there, or it is the first or last seconds: no window was kept.</td>
+</tr>
+<tr>
+<td><strong>Save results</strong> is greyed</td>
+<td>The scores are still being computed: wait for the last window.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
